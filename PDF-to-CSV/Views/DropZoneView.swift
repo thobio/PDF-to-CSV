@@ -33,10 +33,11 @@ struct DropZoneView: View {
             Task {
                 var urls: [URL] = []
                 for provider in providers {
-                    if let url = try? await provider.loadItem(
-                        forTypeIdentifier: UTType.pdf.identifier,
-                        options: nil
-                    ) as? URL {
+                    if let url = try? await withCheckedThrowingContinuation({ (continuation: CheckedContinuation<URL, Error>) in
+                        provider.loadTransferable(type: URL.self) { result in
+                            continuation.resume(with: result)
+                        }
+                    }) {
                         urls.append(url)
                     }
                 }
