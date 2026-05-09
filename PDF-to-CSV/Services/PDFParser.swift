@@ -11,28 +11,26 @@ enum PDFParser {
         guard let document = PDFDocument(url: url) else {
             throw ParseError.cannotOpenPDF
         }
-        var fullText = ""
-        for i in 0..<document.pageCount {
-            fullText += (document.page(at: i)?.string ?? "") + "\n"
-        }
+        let fullText = (0..<document.pageCount)
+            .compactMap { document.page(at: $0)?.string }
+            .joined(separator: "\n")
         let transactions = try parse(text: fullText)
         return (transactions, document.pageCount)
     }
 
     // Testable entry point — works on raw text
-    static func parse(text: String) throws -> [Transaction] {
+    nonisolated static func parse(text: String) throws -> [Transaction] {
         let lines = text.components(separatedBy: "\n")
             .map { $0.trimmingCharacters(in: .whitespaces) }
 
-        let dateRegex = /^\d{2}\/\d{2}\/\d{4}/
-        guard let firstIndex = lines.firstIndex(where: { $0.firstMatch(of: dateRegex) != nil }) else {
+        guard let firstIndex = lines.firstIndex(where: { $0.firstMatch(of: dateLineRegex) != nil }) else {
             return []
         }
 
         var blocks: [[String]] = []
         var current: [String] = []
         for line in lines[firstIndex...] {
-            if line.firstMatch(of: dateRegex) != nil, !current.isEmpty {
+            if line.firstMatch(of: dateLineRegex) != nil, !current.isEmpty {
                 blocks.append(current)
                 current = []
             }
@@ -48,6 +46,11 @@ enum PDFParser {
         "Total Credit", "GRAND TOTAL"
     ]
 
+    private static let dateLineRegex    = /^\d{2}\/\d{2}\/\d{4}/
+    private static let dateGroupRegex   = /(\d{2}\/\d{2}\/\d{4})/
+    private static let amountRegex      = /[\d,]+\.\d{2}/
+    private static let amountsLineRegex = /^[\s\-\+\d\.,]+$/
+
     private static func parseBlock(_ lines: [String]) -> Transaction? {
         guard !lines.isEmpty else { return nil }
 
@@ -62,12 +65,10 @@ enum PDFParser {
         let blockText = cleanedLines.joined(separator: " ")
 
         // If the first line isn't a date line, this is a footer-only block — skip.
-        let dateRegex = /(\d{2}\/\d{2}\/\d{4})/
-        guard let dateMatch = cleanedLines[0].firstMatch(of: dateRegex) else { return nil }
+        guard let dateMatch = cleanedLines[0].firstMatch(of: dateGroupRegex) else { return nil }
         let date = String(dateMatch.output.1)
 
         // Extract all decimal amounts, stripping Indian-format commas
-        let amountRegex = /[\d,]+\.\d{2}/
         let amounts = blockText.matches(of: amountRegex)
             .map { String($0.output).replacingOccurrences(of: ",", with: "") }
 
@@ -82,7 +83,6 @@ enum PDFParser {
 
         // Build description: all lines after the date line, excluding any line
         // that consists solely of amounts, signs, and whitespace
-        let amountsLineRegex = /^[\s\-\+\d\.,]+$/
         let rawDesc = Array(cleanedLines.dropFirst())
             .filter { $0.firstMatch(of: amountsLineRegex) == nil }
             .joined(separator: " ")
