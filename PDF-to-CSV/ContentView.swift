@@ -28,9 +28,9 @@ struct ContentView: View {
                 ToastView(message: msg)
                     .padding(.bottom, 20)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
-                    .animation(.spring, value: viewModel.toastMessage)
             }
         }
+        .animation(.spring, value: viewModel.toastMessage)
         .overlay {
             if viewModel.isLoading {
                 ProgressView()
@@ -38,7 +38,10 @@ struct ContentView: View {
                     .background(.ultraThinMaterial)
             }
         }
-        .alert("Error", isPresented: .constant(viewModel.errorMessage != nil)) {
+        .alert("Error", isPresented: Binding(
+            get: { viewModel.errorMessage != nil },
+            set: { if !$0 { viewModel.errorMessage = nil } }
+        )) {
             Button("OK") { viewModel.errorMessage = nil }
         } message: {
             Text(viewModel.errorMessage ?? "")
