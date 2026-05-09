@@ -5,7 +5,7 @@ enum DescriptionCleaner {
         let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
 
         if let range = text.range(of: "UPI/") {
-            return cleanUPI(String(text[range.lowerBound...]))
+            return cleanUPI(String(text[range.lowerBound...]), fullText: text)
         }
         if text.contains("ATM WDL") || text.contains("ATM CASH") {
             return cleanATM(text)
@@ -24,7 +24,7 @@ enum DescriptionCleaner {
             .joined(separator: " ")
     }
 
-    private static func cleanUPI(_ text: String) -> String {
+    private static func cleanUPI(_ text: String, fullText: String) -> String {
         let parts = text.components(separatedBy: "/")
         guard parts.count >= 2 else { return text }
         let type = parts[1]
@@ -35,7 +35,7 @@ enum DescriptionCleaner {
         case "DR":
             return upiDRLabel(parts: parts)
         case "CR":
-            return upiCRLabel(parts: parts, raw: text)
+            return upiCRLabel(parts: parts, raw: fullText)
         default:
             return text
         }
@@ -98,7 +98,7 @@ enum DescriptionCleaner {
     }
 
     private static func cleanIMPS(_ text: String) -> String {
-        let rest = text.hasPrefix("IMPS/") ? String(text.dropFirst(5)) : text
+        let rest = String(text.dropFirst(5)) // drop "IMPS/"
         let parts = rest.components(separatedBy: "/")
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
