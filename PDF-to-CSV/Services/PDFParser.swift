@@ -8,6 +8,8 @@ enum PDFParser {
 
     // Called from AppViewModel via Task.detached — must not be MainActor-isolated
     nonisolated static func parse(url: URL) throws -> (transactions: [Transaction], pageCount: Int) {
+        let accessing = url.startAccessingSecurityScopedResource()
+        defer { if accessing { url.stopAccessingSecurityScopedResource() } }
         guard let document = PDFDocument(url: url) else {
             throw ParseError.cannotOpenPDF
         }
