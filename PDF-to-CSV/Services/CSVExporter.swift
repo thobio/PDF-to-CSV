@@ -5,10 +5,16 @@ enum CSVExporter {
     static func generateCSV(from transactions: [Transaction]) -> String {
         var lines = ["Date,Description,Debit,Credit,Balance"]
         for t in transactions {
-            let desc = t.description.contains(",") ? "\"\(t.description)\"" : t.description
-            lines.append("\(t.date),\(desc),\(t.debit),\(t.credit),\(t.balance)")
+            lines.append("\(t.date),\(escapeField(t.description)),\(t.debit),\(t.credit),\(t.balance)")
         }
         return lines.joined(separator: "\n") + "\n"
+    }
+
+    private static func escapeField(_ value: String) -> String {
+        let needsQuoting = value.contains(",") || value.contains("\"")
+                        || value.contains("\n") || value.contains("\r")
+        guard needsQuoting else { return value }
+        return "\"" + value.replacingOccurrences(of: "\"", with: "\"\"") + "\""
     }
 
     static func defaultFilename(for transactions: [Transaction]) -> String {

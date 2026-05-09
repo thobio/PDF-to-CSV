@@ -59,4 +59,14 @@ struct CSVExporterTests {
         let csv = CSVExporter.generateCSV(from: [])
         #expect(csv == "Date,Description,Debit,Credit,Balance\n")
     }
+
+    @Test("Description with embedded quote is RFC 4180 escaped")
+    func descriptionWithEmbeddedQuote() {
+        let t = Transaction(id: UUID(), date: "04/04/2026",
+                            description: "5\" HDMI CABLE",
+                            debit: "500.00", credit: "", balance: "27961.68")
+        let csv = CSVExporter.generateCSV(from: [t])
+        let lines = csv.components(separatedBy: "\n")
+        #expect(lines[1] == "04/04/2026,\"5\"\" HDMI CABLE\",500.00,,27961.68")
+    }
 }
