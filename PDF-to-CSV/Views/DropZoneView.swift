@@ -34,8 +34,17 @@ struct DropZoneView: View {
                 var urls: [URL] = []
                 for provider in providers {
                     if let url = try? await withCheckedThrowingContinuation({ (continuation: CheckedContinuation<URL, Error>) in
-                        provider.loadTransferable(type: URL.self) { result in
-                            continuation.resume(with: result)
+                        provider.loadFileRepresentation(forTypeIdentifier: UTType.pdf.identifier) { url, error in
+                            if let error { continuation.resume(throwing: error); return }
+                            guard let url else { continuation.resume(throwing: URLError(.badURL)); return }
+                            let dest = FileManager.default.temporaryDirectory
+                                .appendingPathComponent(UUID().uuidString + "_" + url.lastPathComponent)
+                            do {
+                                try FileManager.default.copyItem(at: url, to: dest)
+                                continuation.resume(returning: dest)
+                            } catch {
+                                continuation.resume(throwing: error)
+                            }
                         }
                     }) {
                         urls.append(url)

@@ -10,31 +10,6 @@ final class AppViewModel {
     var errorMessage: String?
     var toastMessage: String?
 
-    nonisolated(unsafe) private var observerTokens: [any NSObjectProtocol] = []
-
-    init() {
-        observerTokens.append(
-            NotificationCenter.default.addObserver(
-                forName: .csvExportSucceeded, object: nil, queue: .main
-            ) { [weak self] note in
-                self?.toastMessage = note.object as? String ?? "Export succeeded"
-                self?.clearToastAfterDelay()
-            }
-        )
-        observerTokens.append(
-            NotificationCenter.default.addObserver(
-                forName: .csvExportFailed, object: nil, queue: .main
-            ) { [weak self] note in
-                self?.toastMessage = "Export failed: \(note.object as? String ?? "unknown error")"
-                self?.clearToastAfterDelay()
-            }
-        )
-    }
-
-    deinit {
-        observerTokens.forEach { NotificationCenter.default.removeObserver($0) }
-    }
-
     func importPDFs(_ urls: [URL]) async {
         isLoading = true
         defer { isLoading = false }
@@ -88,7 +63,16 @@ final class AppViewModel {
     }
 
     func exportCSV() {
-        CSVExporter.export(transactions)
+        switch CSVExporter.export(transactions) {
+        case .success(let message):
+            toastMessage = message
+            clearToastAfterDelay()
+        case .failure(let error):
+            toastMessage = "Export failed: \(error.localizedDescription)"
+            clearToastAfterDelay()
+        case nil:
+            break
+        }
     }
 
     private func clearToastAfterDelay() {

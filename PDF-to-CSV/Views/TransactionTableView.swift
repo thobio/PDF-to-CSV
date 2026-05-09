@@ -5,8 +5,10 @@ struct TransactionTableView: View {
     @State private var selection = Set<Transaction.ID>()
     @State private var sortOrder = [KeyPathComparator(\Transaction.date)]
 
+    private var sorted: [Transaction] { transactions.sorted(using: sortOrder) }
+
     var body: some View {
-        Table(transactions, selection: $selection, sortOrder: $sortOrder) {
+        Table(sorted, selection: $selection, sortOrder: $sortOrder) {
             TableColumn("Date", value: \.date) { t in
                 Text(t.date)
                     .font(.system(.body, design: .monospaced))

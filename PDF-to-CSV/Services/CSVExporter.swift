@@ -23,31 +23,20 @@ enum CSVExporter {
         return "transactions_\(first)_\(last).csv"
     }
 
+    /// Returns a success message, a failure error, or nil if the user cancelled.
     @MainActor
-    static func export(_ transactions: [Transaction]) {
+    static func export(_ transactions: [Transaction]) -> Result<String, Error>? {
         let panel = NSSavePanel()
         panel.nameFieldStringValue = defaultFilename(for: transactions)
         panel.allowedContentTypes = [.commaSeparatedText]
         panel.canCreateDirectories = true
-        guard panel.runModal() == .OK, let url = panel.url else { return }
+        guard panel.runModal() == .OK, let url = panel.url else { return nil }
         let csv = generateCSV(from: transactions)
         do {
             try csv.write(to: url, atomically: true, encoding: .utf8)
+            return .success("Exported \(transactions.count) transactions")
         } catch {
-            NotificationCenter.default.post(
-                name: .csvExportFailed,
-                object: error.localizedDescription
-            )
-            return
+            return .failure(error)
         }
-        NotificationCenter.default.post(
-            name: .csvExportSucceeded,
-            object: "\(transactions.count) transactions exported"
-        )
     }
-}
-
-extension Notification.Name {
-    static let csvExportSucceeded = Notification.Name("csvExportSucceeded")
-    static let csvExportFailed    = Notification.Name("csvExportFailed")
 }
