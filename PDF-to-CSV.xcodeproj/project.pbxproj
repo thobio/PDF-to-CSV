@@ -121,6 +121,10 @@
 					C887ED442FAF713F0052F8ED = {
 						CreatedOnToolsVersion = 26.4.1;
 					};
+					A100C3002FAF713F0052F8ED = {
+						CreatedOnToolsVersion = 26.4.1;
+						TestTargetID = C887ED442FAF713F0052F8ED;
+					};
 				};
 			};
 			buildConfigurationList = C887ED402FAF713F0052F8ED /* Build configuration list for PBXProject "PDF-to-CSV" */;
@@ -400,6 +404,8 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.thobiojoseph.PDF-to-CSVTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PDF-to-CSV.app/Contents/MacOS/PDF-to-CSV";
 			};
@@ -422,6 +428,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.thobiojoseph.PDF-to-CSVTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PDF-to-CSV.app/Contents/MacOS/PDF-to-CSV";
