@@ -8,6 +8,7 @@
 
 /* Begin PBXFileReference section */
 		C887ED452FAF713F0052F8ED /* PDF-to-CSV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "PDF-to-CSV.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A100C5002FAF713F0052F8ED /* PDF-to-CSVTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "PDF-to-CSVTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -16,10 +17,22 @@
 			path = "PDF-to-CSV";
 			sourceTree = "<group>";
 		};
+		A100C4002FAF713F0052F8ED /* PDF-to-CSVTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "PDF-to-CSVTests";
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		C887ED422FAF713F0052F8ED /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A100C6002FAF713F0052F8ED /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +46,7 @@
 			isa = PBXGroup;
 			children = (
 				C887ED472FAF713F0052F8ED /* PDF-to-CSV */,
+				A100C4002FAF713F0052F8ED /* PDF-to-CSVTests */,
 				C887ED462FAF713F0052F8ED /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +55,7 @@
 			isa = PBXGroup;
 			children = (
 				C887ED452FAF713F0052F8ED /* PDF-to-CSV.app */,
+				A100C5002FAF713F0052F8ED /* PDF-to-CSVTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -69,6 +84,29 @@
 			productName = "PDF-to-CSV";
 			productReference = C887ED452FAF713F0052F8ED /* PDF-to-CSV.app */;
 			productType = "com.apple.product-type.application";
+		};
+		A100C3002FAF713F0052F8ED /* PDF-to-CSVTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A100CB002FAF713F0052F8ED /* Build configuration list for PBXNativeTarget "PDF-to-CSVTests" */;
+			buildPhases = (
+				A100C7002FAF713F0052F8ED /* Sources */,
+				A100C6002FAF713F0052F8ED /* Frameworks */,
+				A100C8002FAF713F0052F8ED /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A100C9002FAF713F0052F8ED /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A100C4002FAF713F0052F8ED /* PDF-to-CSVTests */,
+			);
+			name = "PDF-to-CSVTests";
+			packageProductDependencies = (
+			);
+			productName = "PDF-to-CSVTests";
+			productReference = A100C5002FAF713F0052F8ED /* PDF-to-CSVTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -100,12 +138,20 @@
 			projectRoot = "";
 			targets = (
 				C887ED442FAF713F0052F8ED /* PDF-to-CSV */,
+				A100C3002FAF713F0052F8ED /* PDF-to-CSVTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		C887ED432FAF713F0052F8ED /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A100C8002FAF713F0052F8ED /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +168,33 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A100C7002FAF713F0052F8ED /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+
+/* Begin PBXContainerItemProxy section */
+		A100CA002FAF713F0052F8ED /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C887ED3D2FAF713F0052F8ED /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C887ED442FAF713F0052F8ED;
+			remoteInfo = "PDF-to-CSV";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		A100C9002FAF713F0052F8ED /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C887ED442FAF713F0052F8ED /* PDF-to-CSV */;
+			targetProxy = A100CA002FAF713F0052F8ED /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		C887ED4E2FAF71410052F8ED /* Debug */ = {
@@ -257,8 +329,9 @@
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
+				ENABLE_USER_SELECTED_FILES = "read-write";
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "SBI Statement Converter";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -289,8 +362,9 @@
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
+				ENABLE_USER_SELECTED_FILES = "read-write";
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "SBI Statement Converter";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -306,6 +380,51 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A100CC002FAF713F0052F8ED /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = XYDJS4ZTQ6;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.thobiojoseph.PDF-to-CSVTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PDF-to-CSV.app/Contents/MacOS/PDF-to-CSV";
+			};
+			name = Debug;
+		};
+		A100CD002FAF713F0052F8ED /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = XYDJS4ZTQ6;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.thobiojoseph.PDF-to-CSVTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PDF-to-CSV.app/Contents/MacOS/PDF-to-CSV";
 			};
 			name = Release;
 		};
@@ -326,6 +445,15 @@
 			buildConfigurations = (
 				C887ED512FAF71410052F8ED /* Debug */,
 				C887ED522FAF71410052F8ED /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A100CB002FAF713F0052F8ED /* Build configuration list for PBXNativeTarget "PDF-to-CSVTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A100CC002FAF713F0052F8ED /* Debug */,
+				A100CD002FAF713F0052F8ED /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
